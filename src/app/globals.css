@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-white: #F9F8F6;
+  --color-brand-charcoal: #2C2C2C;
+  --color-brand-cedar: #6A4E36;
+  --color-brand-indigo: #4A5568;
+  --color-brand-gold: #D4AF37;
+  
+  --color-background: var(--color-brand-white);
+  --color-foreground: var(--color-brand-charcoal);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif-jp), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --background: #F9F8F6;
+    --foreground: #2C2C2C;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  max-width: 80rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-charcoal);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-cedar);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation-name: fade-in-up;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
